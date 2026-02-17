@@ -1,0 +1,15 @@
+syntax = "proto3";
+package gateway;
+
+service GatewayService {
+  rpc StreamTopic(StreamTopicRequest) returns (stream StreamTopicResponse);
+}
+
+message StreamTopicRequest {
+  string topic = 1;
+}
+
+message StreamTopicResponse {
+  int64 seq = 1;
+  string line = 2;
+}

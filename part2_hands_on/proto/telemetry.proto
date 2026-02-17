@@ -1,0 +1,18 @@
+syntax="proto3";
+package telemetry;
+
+service TelemetryService {
+    rpc Subscribe(SubscribeRequest) returns (stream TelemetryEvent);
+}
+
+message SubscribeRequest {
+    string topic = 1;
+    int32 max_events = 2;
+    int32 interval_ms = 3;
+}
+
+message TelemetryEvent {
+    int64 seq = 1;
+    string topic = 2;
+    string payload = 3;
+}
